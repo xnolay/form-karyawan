@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formulir & Rekap Data Karyawan - PT. GLORI MITRA SUKSES</title>
+  <title>Form Data Pribadi Karyawan/ti - PT. GLORI MITRA SUKSES</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -22,29 +22,27 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
-  <!-- Top Navigation -->
+  <!-- Header Navigasi -->
   <header class="bg-blue-950 text-white shadow no-print">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-bold text-lg tracking-wide">PT. GLORI MITRA SUKSES</h1>
-            <span id="roleBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950">
-              ROLE: KARYAWAN / ADMIN
-            </span>
-          </div>
-          <p class="text-xs text-blue-200">Sistem Input, Arsip PDF & Rekap Data Karyawan</p>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-bold text-lg tracking-wide">PT. GLORI MITRA SUKSES</h1>
+          <span id="roleBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950">
+            ROLE: KARYAWAN / ADMIN
+          </span>
         </div>
+        <p class="text-xs text-blue-200">Sistem Input, Arsip PDF & Rekap Data Karyawan</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="switchTab('form')" id="btnTabForm" class="px-3.5 py-2 rounded-lg text-sm font-medium bg-blue-600 hover:bg-blue-500 transition">
+        <button onclick="switchTab('form')" class="px-3.5 py-2 rounded-lg text-sm font-medium bg-blue-600 hover:bg-blue-500 transition">
           Form Input Data
         </button>
-        <button onclick="openSupervisorTab()" id="btnTabRekap" class="px-3.5 py-2 rounded-lg text-sm font-medium bg-blue-800 hover:bg-blue-700 transition">
+        <button onclick="openSupervisorTab()" class="px-3.5 py-2 rounded-lg text-sm font-medium bg-blue-800 hover:bg-blue-700 transition">
           Rekapan Excel (<span id="totalRecordsCount">0</span>)
         </button>
-        <button onclick="syncFromCloud()" id="btnSyncCloud" class="px-3 py-2 rounded-lg text-sm font-medium bg-slate-700 hover:bg-slate-600 transition">
+        <button onclick="syncFromCloud()" class="px-3 py-2 rounded-lg text-sm font-medium bg-slate-700 hover:bg-slate-600 transition">
           Sync Cloud
         </button>
         <button onclick="openSupervisorModal()" id="btnLoginSup" class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">
@@ -59,10 +57,10 @@
 
   <main class="max-w-5xl mx-auto px-4 py-6">
 
-    <!-- Status Banner -->
+    <!-- Banner Status -->
     <div id="statusBanner" class="hidden mb-4 p-3.5 rounded-xl text-sm font-medium border no-print"></div>
 
-    <!-- TAB 1: FORM INPUT -->
+    <!-- TAB 1: FORM LENGKAP -->
     <section id="tabForm" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-7">
       <!-- Kop Surat Berbingkai Tanpa Logo -->
       <div class="kop-box mb-6">
@@ -77,12 +75,12 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-200">
         <div>
-          <h3 class="text-lg font-bold text-slate-900" id="formTitle">Formulir Data Pribadi Karyawan</h3>
-          <p class="text-xs text-slate-500">Pastikan data terisi lengkap. Setiap penyimpanan akan membuat nomor urut / revisi baru.</p>
+          <h3 class="text-lg font-bold text-slate-900" id="formTitle">FORM DATA PRIBADI KARYAWAN/TI</h3>
+          <p class="text-xs text-slate-500">Lengkapi seluruh data sesuai identitas resmi. Data tersimpan ke Google Sheets & Google Drive.</p>
         </div>
         <div class="text-right text-xs">
-          <div class="text-slate-500">No. Dokumen Otomatis</div>
-          <div id="previewDocId" class="font-bold text-blue-900 text-sm">GMS-0001 (Rev. 0)</div>
+          <div class="text-slate-500">No. Urut Dokumen</div>
+          <div id="previewDocId" class="font-bold text-blue-900 text-sm">GMS-0001</div>
         </div>
       </div>
 
@@ -92,115 +90,167 @@
         <input type="hidden" id="existingFotoUrl" value="" />
         <input type="hidden" id="existingPdfUrl" value="" />
 
-        <!-- Identitas & Foto -->
+        <!-- 1. Nama & Pas Foto -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="md:col-span-3 space-y-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap Karyawan *</label>
-              <input type="text" id="nama" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">1. Nama Karyawan/ti *</label>
+              <input type="text" id="nama" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">NIK (KTP) *</label>
-              <input type="text" id="nik" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Tempat & Tanggal Lahir *</label>
-              <input type="text" id="ttl" placeholder="Contoh: Jakarta, 12-05-1995" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Kelamin *</label>
-              <select id="jenisKelamin" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
-                <option value="">-- Pilih --</option>
-                <option value="Laki-laki">Laki-laki</option>
-                <option value="Perempuan">Perempuan</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Agama</label>
-              <input type="text" id="agama" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Status Pernikahan</label>
-              <select id="statusNikah" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
-                <option value="Belum Menikah">Belum Menikah</option>
-                <option value="Menikah">Menikah</option>
-                <option value="Cerai">Cerai</option>
-              </select>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">2. Tempat & Tanggal Lahir *</label>
+                <input type="text" id="ttl" placeholder="Contoh: Jakarta/1990-01-01" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">No. NIK *</label>
+                <input type="text" id="nik" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">No. KK</label>
+                <input type="text" id="noKk" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">No. Telp/HP *</label>
+                <input type="text" id="noHp" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+                <input type="email" id="email" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
             </div>
           </div>
 
-          <!-- Pas Foto -->
           <div class="border border-dashed border-slate-300 rounded-xl p-3 flex flex-col items-center justify-center text-center bg-slate-50">
-            <img id="fotoPreview" src="" alt="Preview Foto" class="hidden w-28 h-32 object-cover rounded-lg border mb-2" />
-            <div id="fotoPlaceholder" class="w-28 h-32 rounded-lg bg-slate-200 flex items-center justify-center text-xs text-slate-500 mb-2">
+            <img id="fotoPreview" src="" alt="Pas Foto" class="hidden w-28 h-36 object-cover rounded-lg border mb-2" />
+            <div id="fotoPlaceholder" class="w-28 h-36 rounded-lg bg-slate-200 flex items-center justify-center text-xs text-slate-500 mb-2">
               Pas Foto
             </div>
             <label class="cursor-pointer text-xs font-semibold text-blue-700 hover:underline">
-              Pilih / Ambil Foto
+              Upload / Ambil Foto
               <input type="file" id="fotoInput" accept="image/*" capture="user" onchange="handlePhotoUpload(event)" class="hidden" />
             </label>
           </div>
         </div>
 
-        <!-- Kepegawaian & Kontak -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+        <!-- 3, 4, 5 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Pendidikan Terakhir</label>
-            <input type="text" id="pendidikan" placeholder="SMA/SMK / D3 / S1" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Jabatan *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">3. Jabatan *</label>
             <input type="text" id="jabatan" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Departemen / Divisi</label>
-            <input type="text" id="departemen" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Masuk Kerja</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">4. Mulai Masuk Kerja</label>
             <input type="date" id="tglMasuk" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP / WhatsApp *</label>
-            <input type="text" id="noHp" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
-            <input type="email" id="email" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">5. Pendidikan Terakhir</label>
+            <input type="text" id="pendidikan" placeholder="SMA/SMK / D3 / S1" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
           </div>
         </div>
 
-        <!-- Alamat -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+        <!-- 6. Alamat KTP & Domisili -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Sesuai KTP *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">6. Alamat Tinggal Sesuai KTP *</label>
             <textarea id="alamatKtp" rows="2" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Domisili Saat Ini *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Sesuai Domisili Saat Ini *</label>
             <textarea id="alamatDomisili" rows="2" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
           </div>
         </div>
 
-        <!-- Kontak Darurat -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+        <!-- 7, 8, 9, 10 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-3 border-t border-slate-100">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kontak Darurat</label>
-            <input type="text" id="namaDarurat" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">7. Status Tempat Tinggal</label>
+            <input type="text" id="statusTempatTinggal" placeholder="Milik Sendiri / Kontrak / Ortu" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Hubungan</label>
-            <input type="text" id="hubunganDarurat" placeholder="Orang Tua / Pasangan / Saudara" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">8. Status Perkawinan</label>
+            <select id="statusNikah" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option value="Belum Menikah">Belum Menikah</option>
+              <option value="Menikah">Menikah</option>
+              <option value="Cerai">Cerai</option>
+            </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">No. HP Kontak Darurat</label>
-            <input type="text" id="hpDarurat" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">9. Asuransi (Jika Ada)</label>
+            <input type="text" id="asuransi" placeholder="BPJS / Allianz / dll" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">10. Golongan Darah</label>
+            <input type="text" id="golDarah" placeholder="A / B / AB / O" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
           </div>
         </div>
 
-        <!-- Action Buttons -->
+        <!-- 11. Orang Tua Kandung -->
+        <div class="pt-3 border-t border-slate-100 space-y-3">
+          <label class="block text-xs font-bold text-slate-700">11. Orang Tua Kandung</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">a. Nama Ayah</label>
+              <input type="text" id="namaAyah" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">Nama Ibu</label>
+              <input type="text" id="namaIbu" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">b. Alamat Rumah Orang Tua</label>
+              <input type="text" id="alamatOrtu" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs text-slate-600 mb-1">c. Pekerjaan</label>
+                <input type="text" id="pekerjaanOrtu" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-600 mb-1">No. Telp/HP</label>
+                <input type="text" id="hpOrtu" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12, 13, 14. Suami / Istri -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">12. Nama Suami/Istri</label>
+            <input type="text" id="namaPasangan" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">13. Pekerjaan Suami/Istri (Nama Perusahaan / PT)</label>
+            <input type="text" id="pekerjaanPasangan" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">14. No. Telp/WA Suami/Istri</label>
+            <input type="text" id="hpPasangan" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <!-- 15 & 16. Jumlah Anak & Data Anak -->
+        <div class="pt-3 border-t border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <label class="text-xs font-bold text-slate-700">15. Jumlah Anak</label>
+              <input type="number" id="jumlahAnak" min="0" value="0" onchange="renderChildrenInputs()" class="w-20 rounded-lg border border-slate-300 px-3 py-1.5 text-sm" />
+            </div>
+            <button type="button" onclick="addChildRow()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300">
+              + Tambah Baris Anak
+            </button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-2">16. Data Anak (Nama & TTL)</label>
+            <div id="childrenContainer" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Tombol Simpan & PDF -->
         <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-200">
-          <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-200 hover:bg-slate-300 text-slate-800">
+          <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-200 hover:bg-slate-300">
             Reset Form
           </button>
           <button type="button" onclick="previewCurrentFormPdf()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white">
@@ -218,7 +268,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
           <h3 class="text-lg font-bold text-slate-900">Rekapan Data Karyawan (Google Sheets & Excel)</h3>
-          <p class="text-xs text-slate-500">Mode Supervisor: Unduh file `.xlsx`, buka/unduh berkas PDF karyawan, atau buat revisi data.</p>
+          <p class="text-xs text-slate-500">Unduh file `.xlsx`, buka/unduh berkas PDF karyawan, atau buat revisi data.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="exportToExcel()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white">
@@ -237,12 +287,12 @@
               <th class="p-3 font-semibold">No. Urut</th>
               <th class="p-3 font-semibold">Status</th>
               <th class="p-3 font-semibold">Waktu Input</th>
-              <th class="p-3 font-semibold">Nama Karyawan</th>
-              <th class="p-3 font-semibold">NIK</th>
+              <th class="p-3 font-semibold">Nama Karyawan/ti</th>
+              <th class="p-3 font-semibold">No. NIK</th>
               <th class="p-3 font-semibold">Jabatan</th>
-              <th class="p-3 font-semibold">No. HP</th>
+              <th class="p-3 font-semibold">No. Telp/HP</th>
               <th class="p-3 font-semibold">Berkas PDF</th>
-              <th class="p-3 font-semibold">Aksi Supervisor</th>
+              <th class="p-3 font-semibold">Aksi</th>
             </tr>
           </thead>
           <tbody id="rekapTableBody" class="divide-y divide-slate-100"></tbody>
@@ -252,12 +302,12 @@
 
   </main>
 
-  <!-- Hidden Print / PDF Template -->
-  <div id="pdf-print-wrapper" class="fixed -left-[9999px] top-0 w-[794px] bg-white p-8 text-slate-900">
+  <!-- Area Tersembunyi untuk Render PDF -->
+  <div id="pdf-print-wrapper" class="fixed -left-[9999px] top-0 w-[794px] bg-white p-6 text-slate-900">
     <div id="pdf-print-area"></div>
   </div>
 
-  <!-- Supervisor Password Modal -->
+  <!-- Modal Password Supervisor -->
   <div id="supervisorModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
       <h4 class="font-bold text-base text-slate-900 mb-1">Akses Supervisor</h4>
@@ -273,7 +323,7 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby-ofoi-v_j0eToQH8_x50pFXEbU3FdK20x9L7jeE6razE0_TCOEt_rj-1v5fV4bwcG/exec";
     const SUPERVISOR_PASS = "272227";
-    const STORAGE_KEY = "gms_karyawan_records_v1";
+    const STORAGE_KEY = "gms_karyawan_records_v2";
 
     let isSupervisor = false;
     let currentFotoBase64 = "";
@@ -294,6 +344,43 @@
     function formatTimestampWIB(date = new Date()) {
       const pad = (n) => String(n).padStart(2, "0");
       return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} - ${pad(date.getHours())}.${pad(date.getMinutes())}.${pad(date.getSeconds())} WIB`;
+    }
+
+    function addChildRow(namaVal = "", ttlVal = "") {
+      const container = document.getElementById("childrenContainer");
+      const idx = container.children.length + 1;
+      const row = document.createElement("div");
+      row.className = "grid grid-cols-1 sm:grid-cols-2 gap-2 child-row";
+      row.innerHTML = `
+        <input type="text" value="${namaVal}" placeholder="Anak ke-${idx}: Nama" class="child-nama rounded-lg border border-slate-300 px-3 py-1.5 text-sm" />
+        <input type="text" value="${ttlVal}" placeholder="Anak ke-${idx}: TTL (misal: Jakarta, 10-02-2020)" class="child-ttl rounded-lg border border-slate-300 px-3 py-1.5 text-sm" />
+      `;
+      container.appendChild(row);
+      document.getElementById("jumlahAnak").value = container.children.length;
+    }
+
+    function renderChildrenInputs(existingList = []) {
+      const count = Math.max(0, parseInt(document.getElementById("jumlahAnak").value || "0", 10));
+      const container = document.getElementById("childrenContainer");
+      container.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const item = existingList[i] || {};
+        addChildRow(item.nama || "", item.ttl || "");
+      }
+      document.getElementById("jumlahAnak").value = count;
+    }
+
+    function collectChildrenText() {
+      const rows = document.querySelectorAll("#childrenContainer .child-row");
+      const list = [];
+      rows.forEach((row, i) => {
+        const n = row.querySelector(".child-nama").value.trim();
+        const t = row.querySelector(".child-ttl").value.trim();
+        if (n || t) {
+          list.push(`Anak ke-${i + 1}: Nama: ${n || "-"} | TTL: ${t || "-"}`);
+        }
+      });
+      return list.join(" ; ");
     }
 
     function loadLocalRecords() {
@@ -332,11 +419,9 @@
     function updateNextDocPreview() {
       const baseId = document.getElementById("baseDocId").value;
       const rev = parseInt(document.getElementById("revNumber").value || "0", 10);
-      if (baseId) {
-        document.getElementById("previewDocId").textContent = `${baseId} (Rev. ${rev + 1})`;
-      } else {
-        document.getElementById("previewDocId").textContent = `${getNextSequenceId()} (Rev. 0)`;
-      }
+      document.getElementById("previewDocId").textContent = baseId
+        ? `${baseId} (Rev ${rev + 1})`
+        : getNextSequenceId();
     }
 
     function handlePhotoUpload(event) {
@@ -359,28 +444,39 @@
       const docId = existingBaseId || getNextSequenceId();
       const rev = existingBaseId ? currentRev + 1 : 0;
 
+      const ayah = document.getElementById("namaAyah").value.trim();
+      const ibu = document.getElementById("namaIbu").value.trim();
+      const alamatOrtu = document.getElementById("alamatOrtu").value.trim();
+      const pekOrtu = document.getElementById("pekerjaanOrtu").value.trim();
+      const hpOrtu = document.getElementById("hpOrtu").value.trim();
+      const orangTuaGabung = `Ayah: ${ayah || "-"}, Ibu: ${ibu || "-"} | Alamat: ${alamatOrtu || "-"} | Kerja: ${pekOrtu || "-"}, HP: ${hpOrtu || "-"}`;
+
       return {
         id: docId,
         revision: rev,
-        status: existingBaseId ? `REVISI ${rev}` : statusLabel,
+        status: existingBaseId ? `REVISI / KOREKSI (Rev ${rev})` : statusLabel,
         timestamp: formatTimestampWIB(),
         nama: document.getElementById("nama").value.trim(),
-        nik: document.getElementById("nik").value.trim(),
         ttl: document.getElementById("ttl").value.trim(),
-        jenisKelamin: document.getElementById("jenisKelamin").value,
-        agama: document.getElementById("agama").value.trim(),
-        statusNikah: document.getElementById("statusNikah").value,
-        pendidikan: document.getElementById("pendidikan").value.trim(),
-        jabatan: document.getElementById("jabatan").value.trim(),
-        departemen: document.getElementById("departemen").value.trim(),
-        tglMasuk: document.getElementById("tglMasuk").value,
+        nik: document.getElementById("nik").value.trim(),
+        noKk: document.getElementById("noKk").value.trim(),
         noHp: document.getElementById("noHp").value.trim(),
         email: document.getElementById("email").value.trim(),
+        jabatan: document.getElementById("jabatan").value.trim(),
+        tglMasuk: document.getElementById("tglMasuk").value,
+        pendidikan: document.getElementById("pendidikan").value.trim(),
         alamatKtp: document.getElementById("alamatKtp").value.trim(),
         alamatDomisili: document.getElementById("alamatDomisili").value.trim(),
-        namaDarurat: document.getElementById("namaDarurat").value.trim(),
-        hubunganDarurat: document.getElementById("hubunganDarurat").value.trim(),
-        hpDarurat: document.getElementById("hpDarurat").value.trim(),
+        statusTempatTinggal: document.getElementById("statusTempatTinggal").value.trim(),
+        statusNikah: document.getElementById("statusNikah").value,
+        asuransi: document.getElementById("asuransi").value.trim(),
+        golDarah: document.getElementById("golDarah").value.trim(),
+        orangTua: orangTuaGabung,
+        namaPasangan: document.getElementById("namaPasangan").value.trim(),
+        pekerjaanPasangan: document.getElementById("pekerjaanPasangan").value.trim(),
+        hpPasangan: document.getElementById("hpPasangan").value.trim(),
+        jumlahAnak: document.getElementById("jumlahAnak").value || "0",
+        dataAnak: collectChildrenText(),
         fotoBase64: currentFotoBase64,
         fotoUrl: document.getElementById("existingFotoUrl").value || "",
         pdfUrl: document.getElementById("existingPdfUrl").value || ""
@@ -389,49 +485,63 @@
 
     function buildPdfHtml(record) {
       const photoHtml = record.fotoBase64
-        ? `<img src="${record.fotoBase64}" style="width:105px;height:130px;object-fit:cover;border:1px solid #cbd5e1;border-radius:6px;" />`
-        : `<div style="width:105px;height:130px;border:1px solid #cbd5e1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#64748b;">Tidak Ada Foto</div>`;
+        ? `<img src="${record.fotoBase64}" style="width:110px;height:140px;object-fit:cover;border:1.5px dashed #475569;border-radius:6px;" />`
+        : `<div style="width:110px;height:140px;border:1.5px dashed #94a3b8;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#64748b;">Pas Foto</div>`;
+
+      const anakLines = (record.dataAnak || "-")
+        .split(" ; ")
+        .map((line) => `<div style="margin-bottom:2px;">- ${line.replace(/^- /, "")}</div>`)
+        .join("");
 
       return `
-        <div style="font-family:Arial,sans-serif;color:#0f172a;">
-          <div style="border:1.5px solid #1e293b;border-radius:10px;padding:14px 18px;margin-bottom:16px;">
-            <div style="font-size:18px;font-weight:800;text-decoration:underline;margin-bottom:6px;">PT. GLORI MITRA SUKSES</div>
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:4px;">JALAN PANGERAN JAYAKARTA NO.8, KOMPLEK RUKO ARTHA CENTRE PINANGSIA TAMAN SARI, KOTA ADM JAKARTA BARAT</div>
-            <div style="font-size:11px;color:#1e3a8a;font-weight:600;">TELP 021-6505001 - RMA: 081927006000 | EMAIL : ADMIN@GLORI.ID</div>
+        <div style="font-family:Arial,sans-serif;color:#0f172a;font-size:11px;line-height:1.4;">
+          <div style="border:1.5px solid #1e293b;border-radius:10px;padding:12px 16px;margin-bottom:12px;">
+            <div style="font-size:17px;font-weight:800;text-decoration:underline;margin-bottom:4px;">PT. GLORI MITRA SUKSES</div>
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:2px;">JALAN PANGERAN JAYAKARTA NO.8, KOMPLEK RUKO ARTHA CENTRE PINANGSIA TAMAN SARI, KOTA ADM JAKARTA BARAT</div>
+            <div style="font-size:10px;color:#1e3a8a;font-weight:700;">TELP 021-6505001 - RMA: 081927006000 | EMAIL : ADMIN@GLORI.ID</div>
           </div>
 
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:14px;">
-            <div>
-              <div style="font-size:15px;font-weight:700;">FORMULIR DATA PRIBADI KARYAWAN</div>
-              <div style="font-size:11px;color:#475569;">No. Dokumen: <b>${record.id}</b> | Status: <b>${record.status}</b></div>
-            </div>
-            <div style="text-align:right;font-size:11px;color:#475569;">
-              <div>Waktu Tersimpan:</div>
-              <b>${record.timestamp}</b>
-            </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #0f172a;padding-bottom:6px;margin-bottom:10px;">
+            <div style="font-size:14px;font-weight:800;">FORM DATA PRIBADI KARYAWAN/TI</div>
+            <div style="font-size:10px;color:#334155;">No. Urut: <b>${record.id}</b> | ${record.status}</div>
           </div>
 
-          <div style="display:flex;gap:16px;align-items:flex-start;">
-            <table style="flex:1;border-collapse:collapse;font-size:12px;">
-              <tr><td style="padding:5px 6px;width:170px;color:#475569;">Nama Lengkap</td><td style="padding:5px 6px;font-weight:700;">: ${record.nama || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">NIK (KTP)</td><td style="padding:5px 6px;">: ${record.nik || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">Tempat & Tgl Lahir</td><td style="padding:5px 6px;">: ${record.ttl || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">Jenis Kelamin</td><td style="padding:5px 6px;">: ${record.jenisKelamin || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">Agama / Status Nikah</td><td style="padding:5px 6px;">: ${record.agama || "-"} / ${record.statusNikah || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">Pendidikan Terakhir</td><td style="padding:5px 6px;">: ${record.pendidikan || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">Jabatan / Divisi</td><td style="padding:5px 6px;">: ${record.jabatan || "-"} / ${record.departemen || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">Tanggal Masuk</td><td style="padding:5px 6px;">: ${record.tglMasuk || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">No. HP / Email</td><td style="padding:5px 6px;">: ${record.noHp || "-"} / ${record.email || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">Alamat KTP</td><td style="padding:5px 6px;">: ${record.alamatKtp || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">Alamat Domisili</td><td style="padding:5px 6px;">: ${record.alamatDomisili || "-"}</td></tr>
-              <tr><td style="padding:5px 6px;color:#475569;">Kontak Darurat</td><td style="padding:5px 6px;">: ${record.namaDarurat || "-"} (${record.hubunganDarurat || "-"}) - ${record.hpDarurat || "-"}</td></tr>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <table style="flex:1;border-collapse:collapse;font-size:11px;">
+              <tr><td style="padding:3px 4px;width:175px;font-weight:700;">1. Nama Karyawan/ti</td><td style="padding:3px 4px;font-weight:700;">: ${record.nama || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">2. Tempat & Tanggal Lahir</td><td style="padding:3px 4px;">: ${record.ttl || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;">No. NIK / No. KK</td><td style="padding:3px 4px;">: ${record.nik || "-"} / ${record.noKk || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;">No. Telp/HP / Email</td><td style="padding:3px 4px;">: ${record.noHp || "-"} / ${record.email || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">3. Jabatan</td><td style="padding:3px 4px;">: ${record.jabatan || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">4. Mulai Masuk Kerja</td><td style="padding:3px 4px;">: ${record.tglMasuk || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">5. Pendidikan Terakhir</td><td style="padding:3px 4px;">: ${record.pendidikan || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">6. Alamat Tinggal Sesuai KTP</td><td style="padding:3px 4px;">: ${record.alamatKtp || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;">Sesuai Domisili Saat Ini</td><td style="padding:3px 4px;">: ${record.alamatDomisili || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">7. Status Tempat Tinggal</td><td style="padding:3px 4px;">: ${record.statusTempatTinggal || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">8. Status Perkawinan</td><td style="padding:3px 4px;">: ${record.statusNikah || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">9. Asuransi (Jika Ada)</td><td style="padding:3px 4px;">: ${record.asuransi || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">10. Golongan Darah</td><td style="padding:3px 4px;">: ${record.golDarah || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">11. Orang Tua Kandung</td><td style="padding:3px 4px;">: ${record.orangTua || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">12. Nama Suami/Istri</td><td style="padding:3px 4px;">: ${record.namaPasangan || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">13. Pekerjaan Suami/Istri</td><td style="padding:3px 4px;">: ${record.pekerjaanPasangan || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">14. No. Telp/WA Suami/Istri</td><td style="padding:3px 4px;">: ${record.hpPasangan || "-"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;">15. Jumlah Anak</td><td style="padding:3px 4px;">: ${record.jumlahAnak || "0"}</td></tr>
+              <tr><td style="padding:3px 4px;font-weight:700;vertical-align:top;">16. Data Anak</td><td style="padding:3px 4px;">: ${anakLines}</td></tr>
             </table>
             <div>${photoHtml}</div>
           </div>
 
-          <div style="margin-top:28px;display:flex;justify-content:space-between;font-size:11px;color:#475569;">
-            <div>Dikirim ke tembusan: sales@glori.id</div>
-            <div>PT. GLORI MITRA SUKSES</div>
+          <div style="margin-top:16px;font-size:10.5px;">
+            Dengan ini saya menyatakan telah mengisi formulir Data Karyawan/ti ini dengan sebenar-benarnya dan dapat dipertanggung-jawabkan kebenarannya.
+          </div>
+
+          <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;">
+            <div style="color:#475569;font-size:10px;">Waktu Input: ${record.timestamp}</div>
+            <div style="text-align:center;width:200px;">
+              <div>GLORI MITRA SUKSES</div>
+              <div style="margin-top:44px;font-weight:700;">(${record.nama || "...................."})</div>
+              <div style="font-size:10px;color:#475569;">Karyawan/ti</div>
+            </div>
           </div>
         </div>
       `;
@@ -444,7 +554,7 @@
 
       const worker = html2pdf().set({
         margin: 8,
-        filename: `${record.id}_${(record.nama || "Karyawan").replace(/\s+/g, "_")}.pdf`,
+        filename: `Form_Data_Karyawan_${record.id}_${(record.nama || "Karyawan").replace(/\s+/g, "_")}.pdf`,
         image: { type: "jpeg", quality: 0.92 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
@@ -453,57 +563,40 @@
       if (autoDownload) {
         await worker.save();
       }
-
-      const dataUri = await worker.outputPdf("datauristring");
-      return dataUri;
+      return await worker.outputPdf("datauristring");
     }
 
     async function handleSaveData(event) {
       event.preventDefault();
       const btn = document.getElementById("btnSubmit");
       btn.disabled = true;
-      btn.textContent = "Menyimpan & Mengunggah...";
+      btn.textContent = "Menyimpan & Mengirim...";
 
       try {
         const record = collectFormRecord("DATA BARU");
         const pdfBase64 = await generatePdfBase64AndSave(record, false);
         record.pdfBase64 = pdfBase64;
 
-        // Kirim ke Google Apps Script (Google Sheets + Google Drive)
-        const response = await fetch(GOOGLE_SCRIPT_URL, {
+        await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(record)
         });
 
-        let cloudResult = {};
-        try {
-          cloudResult = await response.json();
-        } catch (_) {}
-
-        if (cloudResult.pdfUrl) record.pdfUrl = cloudResult.pdfUrl;
-        if (cloudResult.fotoUrl) record.fotoUrl = cloudResult.fotoUrl;
-
-        // Simpan ke riwayat lokal (audit trail: tidak menimpa revisi lama)
         const localCopy = { ...record };
         delete localCopy.pdfBase64;
         records.unshift(localCopy);
         saveLocalRecords();
         renderTable();
 
-        // Buka mailto ke sales@glori.id
-        const subject = encodeURIComponent(`Data Karyawan ${record.id} - ${record.nama} (${record.status})`);
-        const body = encodeURIComponent(
-          `Halo Tim Sales/Admin PT. Glori Mitra Sukses,\n\nBerikut data karyawan tersimpan:\nNo. Dokumen: ${record.id} (${record.status})\nWaktu: ${record.timestamp}\nNama: ${record.nama}\nNIK: ${record.nik}\nJabatan: ${record.jabatan}\nNo. HP: ${record.noHp}\nLink PDF Drive: ${record.pdfUrl || "Tersimpan di Google Drive"}\n`
-        );
-        window.open(`mailto:sales@glori.id?subject=${subject}&body=${body}`, "_blank");
-
         showBanner(
-          `Data ${record.id} atas nama ${record.nama} berhasil disimpan ke Google Sheets & Google Drive.`,
+          `Data ${record.id} atas nama ${record.nama} telah dikirim ke Google Sheets & Google Drive. Klik "Sync Cloud" setelah beberapa detik untuk memuat tautan PDF.`,
           "success"
         );
         resetForm();
       } catch (err) {
-        showBanner(`Gagal mengirim ke Cloud: ${err.message}. Data tetap diamankan secara lokal.`, "error");
+        showBanner(`Terjadi kendala pengiriman: ${err.message}. Data tetap tersimpan lokal.`, "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "Simpan Data & Kirim ke Rekap";
@@ -512,7 +605,6 @@
 
     async function previewCurrentFormPdf() {
       const record = collectFormRecord("PREVIEW");
-      if (!record.timestamp) record.timestamp = formatTimestampWIB();
       await generatePdfBase64AndSave(record, true);
     }
 
@@ -534,44 +626,39 @@
       const r = records[index];
       if (!r) return;
       switchTab("form");
-      document.getElementById("formTitle").textContent = `Revisi Data Karyawan (${r.id})`;
+      document.getElementById("formTitle").textContent = `REVISI / KOREKSI DATA (${r.id})`;
       document.getElementById("baseDocId").value = r.id;
       document.getElementById("revNumber").value = r.revision || 0;
       document.getElementById("existingFotoUrl").value = r.fotoUrl || "";
       document.getElementById("existingPdfUrl").value = r.pdfUrl || "";
 
       document.getElementById("nama").value = r.nama || "";
-      document.getElementById("nik").value = r.nik || "";
       document.getElementById("ttl").value = r.ttl || "";
-      document.getElementById("jenisKelamin").value = r.jenisKelamin || "";
-      document.getElementById("agama").value = r.agama || "";
-      document.getElementById("statusNikah").value = r.statusNikah || "Belum Menikah";
-      document.getElementById("pendidikan").value = r.pendidikan || "";
-      document.getElementById("jabatan").value = r.jabatan || "";
-      document.getElementById("departemen").value = r.departemen || "";
-      document.getElementById("tglMasuk").value = r.tglMasuk || "";
+      document.getElementById("nik").value = r.nik || "";
+      document.getElementById("noKk").value = r.noKk || "";
       document.getElementById("noHp").value = r.noHp || "";
       document.getElementById("email").value = r.email || "";
+      document.getElementById("jabatan").value = r.jabatan || "";
+      document.getElementById("tglMasuk").value = r.tglMasuk || "";
+      document.getElementById("pendidikan").value = r.pendidikan || "";
       document.getElementById("alamatKtp").value = r.alamatKtp || "";
       document.getElementById("alamatDomisili").value = r.alamatDomisili || "";
-      document.getElementById("namaDarurat").value = r.namaDarurat || "";
-      document.getElementById("hubunganDarurat").value = r.hubunganDarurat || "";
-      document.getElementById("hpDarurat").value = r.hpDarurat || "";
-
-      if (r.fotoBase64) {
-        currentFotoBase64 = r.fotoBase64;
-        const img = document.getElementById("fotoPreview");
-        img.src = currentFotoBase64;
-        img.classList.remove("hidden");
-        document.getElementById("fotoPlaceholder").classList.add("hidden");
-      }
+      document.getElementById("statusTempatTinggal").value = r.statusTempatTinggal || "";
+      document.getElementById("statusNikah").value = r.statusNikah || "Belum Menikah";
+      document.getElementById("asuransi").value = r.asuransi || "";
+      document.getElementById("golDarah").value = r.golDarah || "";
+      document.getElementById("namaPasangan").value = r.namaPasangan || "";
+      document.getElementById("pekerjaanPasangan").value = r.pekerjaanPasangan || "";
+      document.getElementById("hpPasangan").value = r.hpPasangan || "";
+      document.getElementById("jumlahAnak").value = r.jumlahAnak || "0";
+      renderChildrenInputs([]);
 
       updateNextDocPreview();
     }
 
     function resetForm() {
       document.getElementById("employeeForm").reset();
-      document.getElementById("formTitle").textContent = "Formulir Data Pribadi Karyawan";
+      document.getElementById("formTitle").textContent = "FORM DATA PRIBADI KARYAWAN/TI";
       document.getElementById("baseDocId").value = "";
       document.getElementById("revNumber").value = "0";
       document.getElementById("existingFotoUrl").value = "";
@@ -579,12 +666,13 @@
       currentFotoBase64 = "";
       document.getElementById("fotoPreview").classList.add("hidden");
       document.getElementById("fotoPlaceholder").classList.remove("hidden");
+      document.getElementById("childrenContainer").innerHTML = "";
       updateNextDocPreview();
     }
 
     async function syncFromCloud() {
       try {
-        showBanner("Mengambil data terbaru dari Google Sheets...", "info");
+        showBanner("Menyinkronkan data dari Google Sheets...", "info");
         const res = await fetch(GOOGLE_SCRIPT_URL);
         const cloudData = await res.json();
         if (Array.isArray(cloudData)) {
@@ -592,7 +680,7 @@
           saveLocalRecords();
           renderTable();
           updateNextDocPreview();
-          showBanner(`Sinkronisasi selesai. Total data: ${records.length} baris.`, "success");
+          showBanner(`Sinkronisasi selesai. Total data di Sheets: ${records.length} baris.`, "success");
         }
       } catch (err) {
         showBanner(`Gagal sinkronisasi Google Sheets: ${err.message}`, "error");
@@ -638,23 +726,28 @@
         "No Urut": r.id,
         "Status Data": r.status,
         "Waktu Input": r.timestamp,
-        "Nama Karyawan": r.nama,
-        "NIK": r.nik,
+        "Nama Karyawan/ti": r.nama,
         "Tempat & Tanggal Lahir": r.ttl,
-        "Jenis Kelamin": r.jenisKelamin,
-        "Agama": r.agama,
-        "Status Pernikahan": r.statusNikah,
-        "Pendidikan Terakhir": r.pendidikan,
-        "Jabatan": r.jabatan,
-        "Departemen": r.departemen,
-        "Tanggal Masuk": r.tglMasuk,
-        "No HP": r.noHp,
+        "No. NIK": r.nik,
+        "No. KK": r.noKk,
+        "No. Telp/HP": r.noHp,
         "Email": r.email,
+        "Jabatan": r.jabatan,
+        "Mulai Masuk Kerja": r.tglMasuk,
+        "Pendidikan Terakhir": r.pendidikan,
         "Alamat KTP": r.alamatKtp,
         "Alamat Domisili": r.alamatDomisili,
-        "Nama Kontak Darurat": r.namaDarurat,
-        "Hubungan": r.hubunganDarurat,
-        "No HP Darurat": r.hpDarurat,
+        "Status Tempat Tinggal": r.statusTempatTinggal,
+        "Status Perkawinan": r.statusNikah,
+        "Asuransi": r.asuransi,
+        "Golongan Darah": r.golDarah,
+        "Orang Tua Kandung": r.orangTua,
+        "Nama Suami/Istri": r.namaPasangan,
+        "Pekerjaan Suami/Istri": r.pekerjaanPasangan,
+        "No. Telp/WA Suami/Istri": r.hpPasangan,
+        "Jumlah Anak": r.jumlahAnak,
+        "Data Anak": r.dataAnak,
+        "Link Foto": r.fotoUrl || "",
         "Link PDF": r.pdfUrl || ""
       }));
 
