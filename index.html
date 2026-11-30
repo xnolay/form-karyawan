@@ -323,7 +323,7 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby-ofoi-v_j0eToQH8_x50pFXEbU3FdK20x9L7jeE6razE0_TCOEt_rj-1v5fV4bwcG/exec";
     const SUPERVISOR_PASS = "272227";
-    const STORAGE_KEY = "gms_karyawan_records_v2";
+    const STORAGE_KEY = "gms_karyawan_records_v3";
 
     let isSupervisor = false;
     let currentFotoBase64 = "";
@@ -344,6 +344,23 @@
     function formatTimestampWIB(date = new Date()) {
       const pad = (n) => String(n).padStart(2, "0");
       return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} - ${pad(date.getHours())}.${pad(date.getMinutes())}.${pad(date.getSeconds())} WIB`;
+    }
+
+    function compressImageDataUrl(dataUrl, maxWidth = 600, quality = 0.72) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
+          canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
     }
 
     function addChildRow(namaVal = "", ttlVal = "") {
@@ -385,6 +402,8 @@
 
     function loadLocalRecords() {
       try {
+        localStorage.removeItem("gms_karyawan_records_v1");
+        localStorage.removeItem("gms_karyawan_records_v2");
         const raw = localStorage.getItem(STORAGE_KEY);
         records = raw ? JSON.parse(raw) : [];
       } catch (e) {
@@ -396,7 +415,20 @@
     }
 
     function saveLocalRecords() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      try {
+        // Jangan simpan fotoBase64 berukuran besar di localStorage agar tidak melebihi kuota 5MB
+        const lightweight = records.slice(0, 50).map((r) => {
+          const copy = { ...r };
+          delete copy.fotoBase64;
+          delete copy.pdfBase64;
+          return copy;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lightweight));
+      } catch (err) {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+      }
       updateCounts();
     }
 
@@ -428,8 +460,8 @@
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
-        currentFotoBase64 = e.target.result;
+      reader.onload = async function (e) {
+        currentFotoBase64 = await compressImageDataUrl(e.target.result, 600, 0.72);
         const img = document.getElementById("fotoPreview");
         img.src = currentFotoBase64;
         img.classList.remove("hidden");
@@ -555,8 +587,8 @@
       const worker = html2pdf().set({
         margin: 8,
         filename: `Form_Data_Karyawan_${record.id}_${(record.nama || "Karyawan").replace(/\s+/g, "_")}.pdf`,
-        image: { type: "jpeg", quality: 0.92 },
-        html2canvas: { scale: 2, useCORS: true },
+        image: { type: "jpeg", quality: 0.85 },
+        html2canvas: { scale: 1.5, useCORS: true },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
       }).from(container);
 
@@ -584,19 +616,18 @@
           body: JSON.stringify(record)
         });
 
-        const localCopy = { ...record };
-        delete localCopy.pdfBase64;
-        records.unshift(localCopy);
+        records.unshift(record);
         saveLocalRecords();
         renderTable();
+        updateNextDocPreview();
 
         showBanner(
-          `Data ${record.id} atas nama ${record.nama} telah dikirim ke Google Sheets & Google Drive. Klik "Sync Cloud" setelah beberapa detik untuk memuat tautan PDF.`,
+          `Data ${record.id} atas nama ${record.nama} berhasil disimpan & dikirim ke Google Sheets & Google Drive.`,
           "success"
         );
         resetForm();
       } catch (err) {
-        showBanner(`Terjadi kendala pengiriman: ${err.message}. Data tetap tersimpan lokal.`, "error");
+        showBanner(`Terjadi kendala pengiriman: ${err.message}`, "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "Simpan Data & Kirim ke Rekap";
